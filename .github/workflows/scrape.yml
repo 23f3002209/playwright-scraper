@@ -1,0 +1,28 @@
+name: Playwright Table Scraper
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # This allows you to click a button to run it manually
+
+jobs:
+  scrape-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      # This step name satisfies the assignment requirement
+      - name: Run script for 23f3002209@ds.study.iitm.ac.in
+        run: python scraper.py
